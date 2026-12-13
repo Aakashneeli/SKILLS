@@ -49,3 +49,4 @@ Include detailed development costs. Show phase, description, hours, approved cli
 ## Responsibilities standard
 
 State both SvanAI and client responsibilities in operational terms: inputs, credentials, access, reviewer, feedback cadence, approvals, testing, handover, and support ownership. Align every responsibility to the roadmap and acceptance process.
+

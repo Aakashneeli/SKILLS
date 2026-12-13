@@ -1,0 +1,119 @@
+/* AI showcase runtime, served at /assets/runtime/ai-showcase.css. Link it after
+   /assets/runtime/motion.css and before the site's stylesheet. */
+.ai-showcase {
+  --ai-offset: 48px;
+  container-type: inline-size;
+  padding: 12px;
+}
+/* Colours come from the site's visual-system tokens, so the whole section follows the light and
+   dark theme: the panel on the raised surface, the cards on the page surface. The html prefix
+   outranks any --ai-* mapping a site still writes. */
+html .ai-showcase {
+  --ai-surface: var(--bg, #fff);
+  --ai-ink: var(--ink, #1c1c1e);
+  --ai-accent: var(--accent, #1c1c1e);
+  --ai-accent-ink: var(--on-accent, #fff);
+  --ai-inset: var(--raised, color-mix(in oklch, var(--ai-ink) 5%, var(--ai-surface)));
+  --ai-inset-ink: var(--ai-ink);
+}
+.ai-showcase__inset {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 5vw, 56px); padding: clamp(28px, 6vw, 72px) clamp(20px, 5vw, 64px);
+  overflow: clip; border-radius: var(--radius-media, 20px); background: var(--ai-inset); color: var(--ai-inset-ink);
+  border: 1px solid color-mix(in oklch, var(--ai-ink) 8%, transparent);
+}
+.ai-showcase__intro { max-inline-size: 44ch; }
+.ai-showcase__intro h2 { color: inherit; text-wrap: balance; }
+.ai-showcase__eyebrow { font-size: .8125rem; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+.ai-showcase__points { list-style: none; margin: 24px 0; padding: 0; display: grid; gap: 12px; }
+.ai-showcase__points li { display: flex; align-items: center; gap: 10px; }
+.ai-showcase__points svg { flex: none; opacity: .75; }
+.ai-showcase__credit { font-size: .875rem; opacity: .7; }
+.ai-showcase__collage { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.ai-showcase__decor { position: absolute; inset: -10% -8%; z-index: -1; overflow: visible; pointer-events: none; }
+/* overflow-wrap: anywhere breaks long emails and URLs so they cannot widen or clip a narrow card. */
+.ai-card {
+  display: flex; flex-direction: column; overflow: clip; overflow-wrap: anywhere; background: var(--ai-surface); color: var(--ai-ink); border-radius: var(--radius-card, 16px);
+  border: 1px solid color-mix(in oklch, var(--ai-ink) 10%, transparent);
+  box-shadow: 0 28px 56px -24px oklch(0 0 0 / .28);
+}
+.ai-card__bar { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-block-end: 1px solid color-mix(in oklch, var(--ai-ink) 8%, transparent); }
+.ai-card__bar p { margin: 0; }
+.ai-card__avatar { display: grid; place-items: center; flex: none; inline-size: 36px; block-size: 36px; border-radius: 50%;
+  background: var(--ai-accent); color: var(--ai-accent-ink); font-size: .8125rem; font-weight: 600; }
+.ai-card__name { font-weight: 600; font-size: .9375rem; }
+.ai-card__status { font-size: .8125rem; opacity: .65; }
+.ai-card__status::before { content: ""; display: inline-block; inline-size: 6px; block-size: 6px; margin-inline-end: 6px;
+  border-radius: 50%; background: oklch(0.72 0.17 150); vertical-align: middle; }
+.ai-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: clip; clip-path: inset(50%); white-space: nowrap; }
+
+/* Chat */
+.ai-chat__log { display: flex; flex-direction: column; gap: 8px; padding: 16px; flex: 1; min-block-size: 260px; max-block-size: 320px; overflow-y: auto; overscroll-behavior: contain; }
+.ai-msg { max-inline-size: 85%; padding: 10px 14px; border-radius: 16px; font-size: .9375rem; line-height: 1.45; }
+.ai-msg p { margin: 0; }
+.ai-msg--bot { align-self: flex-start; border-end-start-radius: 4px; background: color-mix(in oklch, var(--ai-ink) 6%, var(--ai-surface)); }
+.ai-msg--user { align-self: flex-end; border-end-end-radius: 4px; background: var(--ai-accent); color: var(--ai-accent-ink); }
+.ai-msg a { color: inherit; text-underline-offset: 2px; }
+.ai-msg--typing { display: flex; gap: 4px; padding-block: 14px; }
+.ai-msg--typing span { inline-size: 6px; block-size: 6px; border-radius: 50%; background: currentColor; opacity: .4; }
+.ai-chat__chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
+.ai-chip, .ai-voice__play { font: inherit; font-size: .875rem; cursor: pointer; border-radius: 999px;
+  transition: background-color 150ms ease, transform 160ms var(--ease-out, ease-out); }
+.ai-chip { padding: 7px 12px; color: var(--ai-ink); background: transparent; border: 1px solid color-mix(in oklch, var(--ai-ink) 18%, transparent); }
+.ai-chat__composer { display: flex; gap: 8px; align-items: center; margin: 0 12px 12px; padding: 6px 6px 6px 14px; border-radius: 999px;
+  background: color-mix(in oklch, var(--ai-ink) 5%, var(--ai-surface)); }
+/* inline-size: 0 stops size=20 widening the card; flex: 1 still fills the row. */
+.ai-chat__composer input { flex: 1; inline-size: 0; border: 0; background: transparent; font: inherit; font-size: .875rem; color: inherit; }
+.ai-chat__composer input::placeholder { color: inherit; opacity: .6; }
+.ai-chat__send { display: grid; place-items: center; inline-size: 32px; block-size: 32px; border: 0; border-radius: 50%;
+  background: var(--ai-accent); color: var(--ai-accent-ink); opacity: .45; }
+
+/* Voice */
+.ai-voice__note { margin: 0; padding: 6px 16px; font-size: .8125rem; letter-spacing: .02em; color: color-mix(in oklch, var(--ai-ink) 70%, var(--ai-surface));
+  background: color-mix(in oklch, var(--ai-ink) 4%, var(--ai-surface)); border-block-end: 1px solid color-mix(in oklch, var(--ai-ink) 8%, transparent); }
+.ai-voice__wave { display: flex; align-items: center; justify-content: center; gap: 4px; block-size: 56px; padding-block-start: 12px; }
+.ai-voice__wave i { inline-size: 4px; block-size: 100%; border-radius: 2px; background: var(--ai-accent); transform: scaleY(.18); opacity: .5;
+  transition: opacity 200ms ease; }
+.ai-voice.is-playing .ai-voice__wave i { opacity: 1; }
+.ai-voice__script { list-style: none; margin: 0; padding: 12px 16px; display: grid; gap: 8px; font-size: .9375rem; line-height: 1.45; }
+.ai-voice__script li { opacity: .5; transition: opacity 250ms ease; }
+.ai-voice__script li span { display: block; font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
+.ai-voice__script li[data-speaker="caller"] { padding-inline-start: 12px; border-inline-start: 2px solid var(--ai-accent); }
+.ai-voice__script li.is-current, .ai-voice.is-done .ai-voice__script li { opacity: 1; }
+.ai-voice__play { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin: auto 16px 16px; padding: 9px 16px;
+  border: 0; background: var(--ai-accent); color: var(--ai-accent-ink); }
+
+/* Depth-tilt wrapper. The tilt itself comes from the motion runtime. */
+.ai-voice-tilt { position: relative; }
+.ai-voice-tilt .tilt__stage { position: relative; isolation: isolate; }
+.ai-voice-tilt__shape { position: absolute; z-index: -1; overflow: visible; pointer-events: none; }
+.ai-voice-tilt__ring { inset: -36px -36px auto auto; display: none; }   /* narrow: it would cover the chat card above */
+.ai-voice-tilt__arc { inset: 100% auto auto 0; }
+
+/* Wide: sticky intro beside the overlapping collage. Narrow keeps one column, chat first, no overlap. */
+@container (min-width: 860px) {
+  .ai-showcase__inset { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+  .ai-showcase__intro { position: sticky; inset-block-start: calc(var(--header-h, 0px) + 32px); }
+  .ai-showcase__collage { gap: 0; padding-inline-end: var(--ai-offset); }
+  .ai-showcase__collage .ai-chat { padding-block-end: var(--ai-offset); }   /* keeps the composer clear of the voice card */
+  .ai-showcase__collage .ai-voice-tilt { inline-size: 72%; margin-block-start: calc(-1 * var(--ai-offset));
+    margin-inline: auto calc(-1 * var(--ai-offset)); }
+  .ai-voice-tilt__ring { display: block; }
+  .ai-voice-tilt__arc { inset-inline-start: -48px; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ai-chip:hover { background: color-mix(in oklch, var(--ai-ink) 6%, transparent); }
+  .ai-voice__play:hover { background: color-mix(in oklch, var(--ai-accent) 88%, var(--ai-ink)); }
+}
+.ai-chip:focus-visible, .ai-voice__play:focus-visible { outline: 2px solid var(--ai-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .ai-chip:active, .ai-voice__play:active { transform: scale(.97); }
+  .ai-msg.is-new { animation: ai-msg-in 415ms var(--spring-ui, cubic-bezier(.25, .46, .45, .94)) both; }
+  .ai-msg--typing span { animation: ai-dot 900ms ease-in-out infinite; }
+  .ai-msg--typing span:nth-child(2) { animation-delay: 150ms; }
+  .ai-msg--typing span:nth-child(3) { animation-delay: 300ms; }
+  .ai-voice.is-playing .ai-voice__wave i { animation: ai-wave 900ms ease-in-out infinite alternate; animation-delay: calc(var(--n, 0) * -130ms); }
+}
+@keyframes ai-msg-in { from { opacity: 0; translate: 0 8px; filter: blur(2px); } }
+@keyframes ai-dot { 50% { opacity: 1; translate: 0 -2px; } }
+@keyframes ai-wave { from { transform: scaleY(.18); } to { transform: scaleY(var(--h, .8)); } }

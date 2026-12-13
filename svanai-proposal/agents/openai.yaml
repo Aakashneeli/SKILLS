@@ -5,3 +5,4 @@ interface:
   default_prompt: "Use $svanai-proposal to interview me and create a branded client proposal."
 policy:
   allow_implicit_invocation: false
+

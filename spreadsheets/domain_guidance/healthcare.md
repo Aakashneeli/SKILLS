@@ -21,7 +21,7 @@ Formatting must always be consistent throughout the workbook.
 
 
 ### Formulas
-- Accuracy is paramount, so double-check and simplify formulas wherever possible. If calculating clinical indicators (e.g. average length of stay, readmission rates), use straightforward aggregate formulas or pivot tables, which are less error-prone than manually crafted arrays.
+- Accuracy is paramount, so keep formulas simple. If calculating clinical indicators (e.g. average length of stay, readmission rates), use straightforward aggregate formulas or pivot tables, which are less error-prone than manually crafted arrays.
 - Where calculations involve thresholds or guidelines (say, flagging patients with BMI over a certain value), consider referencing those thresholds from a single cell named “BMI_threshold” so that it’s clear and adjustable, rather than embedding the number in multiple formulas.
 - Include sanity checks: for example, if you calculate a total patient count from different categories, include a check that the sum of categories equals the total from the raw data. Any critical formula (like one computing a dosage or a financial total) might be independently verified or at least labeled clearly with comments.
 

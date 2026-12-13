@@ -43,3 +43,4 @@ Use modular cards, alternating-row tables, comparison grids, timelines, mileston
 ## Cover
 
 Include proposal type, version/date, project title and outcome subtitle, prepared-for details, legal issuer, document status, currency/tax basis, proposal basis, and an indicative or final commercial note.
+

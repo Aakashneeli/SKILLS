@@ -51,3 +51,4 @@ Ask the user to select one mode:
 ## International clients
 
 Research official, current sources only after the user approves research. Identify relevant local data, privacy, tax, procurement, or enforceability considerations without silently changing Indian governing law. Show suggested adaptations, obtain user confirmation, and mark the terms for professional legal review.
+

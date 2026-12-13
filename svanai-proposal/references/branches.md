@@ -59,3 +59,4 @@ Use these unless the branch makes one irrelevant:
 11. Next steps
 
 Allow any page count. Split dense sections or merge short adjacent sections while preserving reading order and the SvanAI section rhythm.
+

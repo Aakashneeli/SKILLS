@@ -1,0 +1,83 @@
+/* Theme runtime, served at /assets/runtime/theme.css. Link it after the site's stylesheet;
+   /assets/runtime/theme.js sets html[data-theme] and the derived dark colour tokens. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --shadow: none;
+  /* Dark inset cards stay a darker step than the dark page. */
+  --inset-bg: oklch(from var(--bg, #222) calc(l * .72) c h);
+  --inset-edge: color-mix(in oklch, white 10%, transparent);
+}
+
+/* The header toggle: <button type="button" data-theme-toggle></button>. A half-filled disc that turns over in dark,
+   and, while the button is empty, the word Theme; theme.js names it "Dark theme" for assistive technology. */
+[data-theme-toggle] {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem; flex: none;
+  min-inline-size: 2.5rem; block-size: 2.5rem; padding: 0;
+  border: 1px solid var(--line, currentColor); border-radius: 999px;
+  background: transparent; color: var(--ink, currentColor); font: 500 .9375rem/1 var(--font-body, inherit); cursor: pointer;
+}
+[data-theme-toggle]:empty { padding-inline: .75rem 1rem; }
+[data-theme-toggle]:empty::after { content: "Theme"; }
+@media (width <= 52rem) { [data-theme-toggle]:empty { gap: .375rem; padding-inline: .625rem .75rem; } }
+[data-theme-toggle]::before {
+  content: ""; inline-size: 1.125rem; aspect-ratio: 1; border-radius: 50%;
+  border: 2px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 0);
+  transition: rotate 400ms cubic-bezier(.2, 0, 0, 1);
+}
+html[data-theme="dark"] [data-theme-toggle]::before { rotate: 180deg; }
+[data-theme-toggle]:focus-visible { outline: 2px solid var(--accent, currentColor); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  [data-theme-toggle]:hover { background: var(--raised, transparent); }
+}
+
+/* A visitor's Customise colour (html[data-accent]) runs through the page: theme.js tints the
+   neutrals and buttons, and these give the accent the small roles too. */
+html[data-accent] { --accent-text: var(--accent); }
+html[data-accent] :is([data-surface="accent"], [data-surface="inset"]) { --accent-text: var(--ink); }
+html[data-accent] :is(.c-eyebrow, [data-component="contact"] a, [data-component="footer"] a),
+html[data-accent] [data-component="stats"] strong,
+html[data-accent] [data-component="cards"][data-variant="list"] > *::before { color: var(--accent-text); }
+html[data-accent] [data-component="header"] { border-block-end-color: color-mix(in oklch, var(--accent) 24%, transparent); }
+html[data-accent] [data-component="header"] nav a[aria-current] { color: var(--accent); }
+html[data-accent] .btn--quiet { border-color: color-mix(in oklch, var(--accent) 50%, transparent); }
+html[data-accent] [data-component="quotes"] > figure { border-color: color-mix(in oklch, var(--accent) 30%, transparent); }
+html[data-accent] main a:not(.btn, [data-component="contact"] a) { text-decoration-color: var(--accent); }
+
+/* The circular reveal animates only the new snapshot; nothing else cross-fades. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+@media (prefers-reduced-motion: reduce) {
+  [data-theme-toggle]::before { transition: none; }
+}
+
+/* The Customise panel theme.js opens from the concept notice: bottom-right above the notice, a
+   sheet across the bottom on phones. It takes the site's tokens, so it follows theme and accent. */
+dialog[data-customise-panel] {
+  position: fixed; inset: auto 12px 56px auto; margin: 0;
+  inline-size: min(20rem, calc(100vw - 24px)); max-block-size: calc(100dvh - 80px); overflow: auto;
+  padding: 1.125rem; box-sizing: border-box;
+  border: 1px solid var(--line, currentColor); border-radius: 12px;
+  background: var(--bg, Canvas); color: var(--ink, CanvasText);
+  box-shadow: 0 18px 48px rgb(0 0 0 / .22);
+  font-size: .9375rem; line-height: 1.4;
+}
+dialog[data-customise-panel]::backdrop { background: rgb(0 0 0 / .18); }
+dialog[data-customise-panel] p { margin: 0; }
+dialog[data-customise-panel] .customise-title { margin-block-end: .875rem; font-weight: 600; }
+dialog[data-customise-panel] .customise-label { margin-block-end: .5rem; color: var(--muted, inherit); font-size: .8125rem; }
+dialog[data-customise-panel] .customise-note { margin-block-start: .875rem; color: var(--muted, inherit); font-size: .8125rem; }
+dialog[data-customise-panel] .customise-swatches,
+dialog[data-customise-panel] .customise-themes,
+dialog[data-customise-panel] .customise-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-end: 1rem; }
+dialog[data-customise-panel] .customise-actions { margin-block-end: 0; justify-content: space-between; }
+dialog[data-customise-panel] button {
+  min-block-size: 2.75rem; padding: 0 1rem; border: 1px solid var(--line, currentColor); border-radius: 999px;
+  background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+dialog[data-customise-panel] button[aria-pressed="true"] { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; }
+dialog[data-customise-panel] [data-swatch] { inline-size: 2.5rem; min-block-size: 2.5rem; padding: 0; background: var(--swatch); }
+dialog[data-customise-panel] [data-swatch][aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg, Canvas), 0 0 0 4px var(--ink, CanvasText); }
+dialog[data-customise-panel] [data-customise-close] { border-color: var(--btn-bg, currentColor); background: var(--btn-bg, transparent); color: var(--btn-fg, inherit); }
+dialog[data-customise-panel] button:focus-visible { outline: 2px solid var(--ink, currentColor); outline-offset: 3px; }
+@media (max-width: 480px) {
+  dialog[data-customise-panel] { inset: auto 0 0 0; inline-size: 100%; max-inline-size: none; border-radius: 16px 16px 0 0; }
+}

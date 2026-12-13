@@ -1,0 +1,507 @@
+/* Motion runtime, served at /assets/runtime/motion.css: every RECIPES.md recipe, keyed by
+   markup. It reads the brand tokens (--bg, --ink, --accent, radii) and --header-h. */
+
+:root {
+  /* animate's curves, for component motion. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Curves measured on the reference sites. */
+  --ease-ui: cubic-bezier(.25, .46, .45, .94);
+  --ease-out-strong: cubic-bezier(.25, 1, .5, 1);
+  --ease-out-quart: cubic-bezier(.165, .84, .44, 1);
+  --ease-out-cubic: cubic-bezier(.215, .61, .355, 1);
+  --ease-out-expo: cubic-bezier(.19, 1, .22, 1);
+  --ease-lens: cubic-bezier(.25, .1, .25, 1);
+  --ease-summon: cubic-bezier(.455, .03, .515, .955);
+  --ease-settle: cubic-bezier(.28, 1.1, .74, 1);
+  --ease-fade: cubic-bezier(.59, .41, .68, .49);
+  --ease-surface: cubic-bezier(.45, .05, .55, .95);
+  --ease-plain: cubic-bezier(.4, 0, .2, 1);
+  --ease-calm: cubic-bezier(.42, 0, .58, 1);
+  /* Springs as linear(). */
+  --spring-ui: linear(0, .055, .17, .308, .439, .56, .659, .743, .809, .858, .897, .926, .947, .963, .974, .982, .988, .992, .995, .997, .998, .999, .999, 1, 1);
+  --spring-pop: linear(0, .081, .255, .457, .64, .791, .901, .974, 1.016, 1.037, 1.043, 1.039, 1.032, 1.024, 1.016, 1.009, 1.004, 1.001, .999, .998, .998, .998, .999, .999, 1);
+  --spring-wobble: linear(0, .249, .712, 1.085, 1.237, 1.212, 1.104, 1.002, .948, .943, .966, .993, 1.01, 1.015, 1.01, 1.004, .998, .996, .997, .999, 1, 1.001, 1.001, 1, 1);
+  --spring-tilt: linear(0, .063, .178, .297, .404, .496, .575, .642, .698, .746, .786, .82, .848, .872, .892, .909, .923, .936, .946, .954, .961, .968, .973, .977, 1);
+}
+
+/* 1. Base layer: failsafe, focus and smooth scrolling. */
+@media (prefers-reduced-motion: no-preference) {
+  .motion:not(.motion-ready) :is([data-reveal], [data-reveal] *, [data-wipe], [data-resolve]) {
+    animation: motion-failsafe 0s 2.5s forwards;
+  }
+  .motion [data-reveal]:focus-within,
+  .motion [data-reveal]:focus-within > * { opacity: 1; translate: none; scale: none; clip-path: none; transition: none; animation: none; }
+}
+/* Lenis's own rules (motion.js runs it on fine pointers). A section that an in-page anchor
+   focused shows no ring around the whole section. */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+[data-anchor-focus]:focus { outline: none; }
+@keyframes motion-failsafe { to { opacity: 1; translate: none; scale: none; transform: none; clip-path: none; mask: none; } }
+
+/* 2. Hero entrances. One per page, on the hero container's data-hero. */
+[data-hero="rise"] .rise, [data-hero="scale"] .rise { display: block; }
+[data-hero="pop"] .flip-line { display: block; }
+[data-hero="pop"] .w { display: inline-block; transform-origin: 50% 80%; }
+[data-hero="mat"] .hero-media { overflow: clip; border-radius: var(--radius-media, 12px); }
+[data-hero="flip"] .flip-line { display: block; perspective: 600px; overflow: clip; padding-block-end: .15em; }
+[data-hero="flip"] .w { display: inline-block; transform-origin: 50% 100%; }
+.lines .line { display: block; overflow: clip; padding-block-end: .08em; margin-block-end: -.08em; }
+.lines .line > span { display: inline-block; }
+[data-hero="lines"] .hero-media { overflow: clip; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-hero="rise"] .rise { animation: blur-rise 1000ms var(--ease-lens) both; animation-delay: calc(150ms + var(--i, 0) * 100ms); }
+  [data-hero="flip"] .w { animation: word-flip 937ms var(--ease-out-expo) both; animation-delay: calc(var(--base, 150ms) + var(--i, 0) * 50ms); }
+  [data-hero="flip"] .hero-lead { animation: word-rise 937ms var(--ease-out-expo) 850ms both; }
+  [data-hero="flip"] .hero-actions { animation: word-rise 937ms var(--ease-out-expo) 950ms both; }
+  [data-hero="lines"] .lines .line > span { animation: line-up 1200ms var(--ease-out-cubic) both; animation-delay: calc(150ms + var(--i, 0) * 100ms); }
+  [data-hero="lines"] .hero-media img { animation: media-settle 1700ms var(--ease-out-cubic) 300ms both; }
+  /* Option b entrances: one per register. */
+  [data-hero="scale"] .rise { animation: hero-scale 900ms var(--ease-out-quart) both; animation-delay: calc(150ms + var(--i, 0) * 80ms); transform-origin: 50% 100%; }
+  [data-hero="wipe"] .lines .line > span { animation: line-wipe 1000ms var(--ease-out-cubic) both; animation-delay: calc(150ms + var(--i, 0) * 120ms); }
+  [data-hero="wipe"] .hero-media img { animation: media-settle 1700ms var(--ease-out-cubic) 300ms both; }
+  [data-hero="pop"] .w { animation: word-pop 750ms var(--spring-pop) both; animation-delay: calc(var(--base, 150ms) + var(--i, 0) * 40ms); }
+  [data-hero="pop"] .hero-lead { animation: word-rise 937ms var(--ease-out-expo) 750ms both; }
+  [data-hero="pop"] .hero-actions { animation: word-rise 937ms var(--ease-out-expo) 850ms both; }
+  [data-hero="mat"] .hero-media { animation: mat-open 1400ms var(--ease-calm) 100ms both; }
+  /* 3. Product frame lands second. */
+  .hero-frame { animation: frame-land 1100ms var(--ease-summon) 900ms both; }
+}
+@keyframes blur-rise { from { opacity: 0; filter: blur(10px); translate: 0 20%; } }
+@keyframes word-flip { from { opacity: 0; transform: translateY(100%) rotateX(-45deg); } }
+@keyframes word-rise { from { opacity: 0; translate: 0 32px; } }
+@keyframes line-up { from { translate: 0 108%; } }
+@keyframes media-settle { from { scale: 1.08; } }
+@keyframes hero-scale { from { opacity: 0; scale: .96; translate: 0 12px; } }
+@keyframes line-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes word-pop { from { opacity: 0; scale: .6; } }
+@keyframes mat-open { from { clip-path: inset(4% 4% round 24px); } to { clip-path: inset(0 round var(--radius-media, 12px)); } }
+@keyframes frame-land { 0% { opacity: 0; translate: 0 24px; } 20% { opacity: .85; } 100% { opacity: 1; translate: none; } }
+
+/* 4. Scroll stages. At most one per site, in the home hero. */
+.stage-pin { position: relative; }
+[data-stage="tray"] .stage-pin { max-inline-size: 1120px; margin-inline: auto; }
+.stage-object { position: relative; display: block; inline-size: 100%; block-size: auto; border-radius: var(--radius-media, 14px);
+  box-shadow: 0 40px 80px -40px rgb(0 0 0 / .35); transform-origin: 50% 100%; }
+.stage-tray { position: absolute; inset: 10% -4% -5%; border-radius: 28px; opacity: 0;
+  background: linear-gradient(color-mix(in oklch, var(--surface, #f4f4f5) 40%, transparent), var(--surface, #f4f4f5));
+  border: 1px solid color-mix(in oklch, var(--ink, #111) 8%, transparent); }
+[data-stage="tray"] .stage-pin::after { content: ""; position: absolute; inset: auto -4% -5%; block-size: 42%; pointer-events: none; opacity: 0;
+  background: linear-gradient(transparent, var(--bg, #fff) 65%); border-radius: 0 0 28px 28px; }
+.inset-media { margin: 0; overflow: clip; block-size: min(82svh, 62vw); }
+.inset-media img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stage[data-stage="tray"]::after { content: ""; display: block; block-size: 60svh; }
+    .stage[data-stage="tray"] .stage-pin { position: sticky; top: calc(var(--header-h, 72px) + 16px); }
+    [data-stage="tray"] .stage-object { animation: tray-rise linear both; animation-timeline: scroll(root); animation-range: 0 70svh; }
+    [data-stage="tray"] .stage-tray { animation: tray-fade linear both; animation-timeline: scroll(root); animation-range: 0 70svh; }
+    [data-stage="tray"] .stage-pin::after { animation: tray-fade linear both; animation-timeline: scroll(root); animation-range: 0 70svh; }
+    .stage[data-stage="inset"]::after { content: ""; display: block; block-size: 40svh; }
+    .stage[data-stage="inset"] .stage-pin { position: sticky; top: var(--header-h, 0px); }
+    [data-stage="inset"] .inset-media { animation: inset-open linear both; animation-timeline: scroll(root); animation-range: 0 70svh; }
+    [data-stage="inset"] .inset-media img { animation: inset-settle linear both; animation-timeline: scroll(root); animation-range: 0 70svh; }
+  }
+}
+@keyframes tray-rise { from { transform: perspective(1400px) rotateX(16deg) translateY(6%) scale(.88); } }
+@keyframes tray-fade { from { opacity: 1; } to { opacity: 0; } }
+@keyframes inset-open { from { clip-path: inset(0 clamp(16px, 4vw, 48px) round 20px); } to { clip-path: inset(0 round 0); } }
+@keyframes inset-settle { from { scale: 1.08; } }
+
+/* 5. Section reveals. One recipe per site, on data-reveal. */
+@media (prefers-reduced-motion: no-preference) {
+  .motion [data-reveal="summon"] > * {
+    opacity: 0; translate: 0 30px;
+    transition: translate 700ms var(--ease-summon), opacity 900ms var(--ease-summon);
+    transition-delay: calc(min(var(--i, 0), 2) * 150ms);
+  }
+  .motion [data-reveal="summon"].is-in > * { opacity: 1; translate: none; }
+  .motion [data-reveal="settle"] { opacity: 0; translate: 0 50px; }
+  .motion [data-reveal="settle"].is-in { animation: settle-rise 670ms var(--ease-settle) 150ms both, settle-fade 670ms var(--ease-fade) both; }
+  .motion [data-reveal="resolve"] { opacity: 0; transition: opacity 700ms var(--ease-summon); }
+  .motion [data-reveal="resolve"].is-in { opacity: 1; }
+  /* Option b reveals. */
+  .motion [data-reveal="veil"] { opacity: 0; translate: 0 12px; transition: opacity 900ms var(--ease-calm), translate 900ms var(--ease-calm); }
+  .motion [data-reveal="veil"].is-in { opacity: 1; translate: none; }
+  .motion [data-reveal="cut"] > * { clip-path: inset(-20% -20% 100% -20%); translate: 0 16px; transition: clip-path 900ms var(--ease-out-cubic), translate 900ms var(--ease-out-cubic); transition-delay: calc(min(var(--i, 0), 2) * 120ms); }
+  .motion [data-reveal="cut"].is-in > * { clip-path: inset(-20%); translate: none; }
+  .motion [data-reveal="stagger"] > * { opacity: 0; translate: 0 24px; transition: opacity 600ms var(--ease-out-quart), translate 600ms var(--ease-out-quart); transition-delay: calc(var(--i, 0) * 80ms); }
+  .motion [data-reveal="stagger"].is-in > * { opacity: 1; translate: none; }
+  .motion [data-reveal="bloom"] { opacity: 0; scale: .96; transition: opacity 500ms var(--spring-ui), scale 500ms var(--spring-ui); }
+  .motion [data-reveal="bloom"].is-in { opacity: 1; scale: none; }
+  .motion [data-reveal="lines"] .line > span { translate: 0 108%; transition: translate 1200ms var(--ease-out-cubic); transition-delay: calc(var(--i, 0) * 100ms); }
+  .motion [data-reveal="lines"].is-in .line > span { translate: none; }
+}
+@keyframes settle-rise { from { translate: 0 50px; } to { translate: none; } }
+@keyframes settle-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* 6. Media. */
+@media (prefers-reduced-motion: no-preference) {
+  .motion [data-resolve] { opacity: 0; transition: opacity 500ms var(--ease-calm); }
+  .motion [data-resolve].is-loaded { opacity: 1; }
+  .motion [data-wipe] { opacity: 0; mask: linear-gradient(to right, #000 25%, rgb(0 0 0 / .9) 50%, transparent) 150% 0 / 400% 100% no-repeat; }
+  .motion [data-wipe].is-in { animation: wipe-in 800ms var(--ease-lens) both; }
+}
+@keyframes wipe-in { to { opacity: 1; mask-position: 0 0; } }
+.dissolve { display: grid; position: relative; }
+.dissolve > img { grid-area: 1 / 1; inline-size: 100%; aspect-ratio: 3 / 2; object-fit: cover; opacity: 0; visibility: hidden; }
+.dissolve > img.is-active { opacity: 1; visibility: visible; }
+.dissolve > [data-step] { position: absolute; bottom: 12px; left: 12px; inline-size: 40px; aspect-ratio: 1; border: 0; border-radius: 50%; background: var(--bg); color: var(--ink); }
+.dissolve > [data-step="1"] { left: auto; right: 12px; }
+@media (prefers-reduced-motion: no-preference) {
+  .dissolve:not(.instant) > img { transition: opacity 500ms linear, visibility 500ms linear allow-discrete; }
+}
+.drift { overflow: clip; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .drift img { scale: 1.06; animation: drift linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+  }
+}
+@keyframes drift { from { translate: 0 30px; } to { translate: none; } }
+/* Hero photo: a slow zoom as the hero scrolls past, inside its own rounded frame (also the still
+   photo of a retired photo scene). */
+:where([data-section="hero"] > .c-media:not([data-scene], .hero-media, .drift, :has(figcaption)):has(> img)) { overflow: clip; border-radius: var(--radius-media, 12px); }
+:where([data-compose="bleed"][data-section="hero"] > .c-media) { border-radius: 0; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :is([data-section="hero"] > .c-media:not([data-scene], .hero-media, .drift, :has(figcaption)), [data-scene="photo"]) > img:first-of-type { animation: hero-zoom linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  }
+}
+@keyframes hero-zoom { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+/* 7. Chrome. The header carries data-header="compact" or "hide"; the nav carries data-nav="delayed". */
+[data-header="compact"] { transition: background-color 350ms var(--ease-calm), box-shadow 350ms var(--ease-calm); }
+[data-header="compact"] .logo { transform-origin: 0 50%; transition: transform 350ms var(--ease-calm); }
+.is-compact [data-header="compact"] { background: var(--surface, var(--bg, #fff)); box-shadow: 0 1px 0 color-mix(in oklch, var(--ink, #111) 10%, transparent); }
+.is-compact [data-header="compact"] .logo { transform: scale(.8); }
+[data-header="hide"] { transition: transform 300ms var(--ease-plain); }
+[data-header="hide"].is-hidden { transform: translateY(calc(-100% - 16px)); }
+[data-nav="delayed"] a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 150ms var(--ease-calm); }
+@media (hover: hover) and (pointer: fine) {
+  [data-nav="delayed"] a:hover { background-size: 100% 1px; transition: background-size 300ms var(--ease-calm) 300ms; }
+}
+[data-nav="delayed"] a:is(:focus-visible, [aria-current="page"]) { background-size: 100% 1px; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  :is([data-header], [data-header] .logo, [data-nav="delayed"] a) { transition: none; }
+}
+
+/* 8. Asset hover. Fine pointers hover; touch gets a one-time reveal through the
+   base observer's is-in; reduced motion removes every transform. */
+
+/* Depth tilt: up to two blocks per site. */
+@property --tilt-x { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --tilt-y { syntax: "<number>"; inherits: true; initial-value: 0; }
+.tilt { margin: 0; }
+.tilt__stage { position: relative; isolation: isolate; }
+.tilt__stage > img { display: block; inline-size: 100%; block-size: auto; border-radius: var(--radius-media, 12px); }
+.tilt__shape { position: absolute; inset: var(--inset, auto); z-index: var(--z, -1); pointer-events: none; overflow: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-hover~="tilt"] .tilt__stage { transform: perspective(1100px) rotateY(calc(var(--tilt-x) * 3deg)) rotateX(calc(var(--tilt-y) * -2deg)); }
+  [data-hover~="tilt"] .tilt__layer { translate: calc(var(--tilt-x) * var(--depth, 0) * 1px) calc(var(--tilt-y) * var(--depth, 0) * 1px); }
+}
+@media not all and (hover: hover) and (pointer: fine) {
+  @media (prefers-reduced-motion: no-preference) {
+    .motion-ready [data-hover~="tilt"]:not(.is-in) { --tilt-x: 1; --tilt-y: -1; }
+    .motion-ready [data-hover~="tilt"].is-in { transition: --tilt-x 1200ms var(--spring-tilt), --tilt-y 1200ms var(--spring-tilt); }
+  }
+}
+
+/* Image zoom. */
+.zoom-frame { overflow: clip; border-radius: var(--radius-media, 12px); }
+.zoom-frame img { display: block; inline-size: 100%; block-size: auto; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-hover~="zoom"] .zoom-frame img { transition: scale 300ms var(--ease-plain); }
+  [data-hover~="zoom"]:hover .zoom-frame img { scale: 1.05; transition-duration: 500ms; }
+}
+@media not all and (hover: hover) and (pointer: fine) {
+  @media (prefers-reduced-motion: no-preference) {
+    .motion-ready [data-hover~="zoom"]:not(.is-in) .zoom-frame img { scale: 1.05; }
+    .motion-ready [data-hover~="zoom"].is-in .zoom-frame img { transition: scale 500ms var(--ease-plain); }
+  }
+}
+
+/* Card lift, and the Warm register's grow. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-hover~="lift"] { transition: translate 150ms var(--ease-plain); }
+  [data-hover~="lift"]:hover { translate: 0 -4px; transition-duration: 250ms; }
+  [data-hover~="grow"] { transition: scale 100ms ease; }
+  [data-hover~="grow"]:hover { scale: 1.02; }
+}
+@media not all and (hover: hover) and (pointer: fine) {
+  @media (prefers-reduced-motion: no-preference) {
+    .motion-ready [data-hover~="lift"]:not(.is-in) { translate: 0 -4px; }
+    .motion-ready [data-hover~="lift"].is-in { transition: translate 250ms var(--ease-plain); }
+    .motion-ready [data-hover~="grow"]:not(.is-in) { scale: 1.02; }
+    .motion-ready [data-hover~="grow"].is-in { transition: scale 100ms ease; }
+  }
+}
+
+/* Underline grow. */
+[data-hover~="underline"] { position: relative; text-decoration: none; }
+[data-hover~="underline"]::after { content: ""; position: absolute; inset: auto 0 -2px; block-size: 1px; background: currentColor; transform-origin: 0 50%; }
+@media (hover: hover) and (pointer: fine) {
+  [data-hover~="underline"]::after { opacity: 0; }
+  [data-hover~="underline"]:hover::after { opacity: 1; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-hover~="underline"]::after { opacity: 1; scale: 0 1; transition: scale 150ms var(--ease-plain); }
+  [data-hover~="underline"]:hover::after { scale: none; transition-duration: 250ms; }
+}
+[data-hover~="underline"]:focus-visible::after { opacity: 1; scale: none; transition: none; }
+@media not all and (hover: hover) and (pointer: fine) {
+  @media (prefers-reduced-motion: no-preference) {
+    .motion-ready [data-hover~="underline"]:not(.is-in)::after { scale: 0 1; }
+    .motion-ready [data-hover~="underline"].is-in::after { transition: scale 250ms var(--ease-plain); }
+  }
+}
+
+/* Arrow slide-in. */
+.arrow-link { display: inline-flex; align-items: center; gap: 4px; }
+.arrow-slot { display: inline-flex; inline-size: 18px; overflow: clip; }
+.arrow-slot svg { display: block; }
+@media (hover: hover) and (pointer: fine) {
+  [data-hover~="arrow-in"] .arrow-slot svg { opacity: 0; }
+  [data-hover~="arrow-in"]:hover .arrow-slot svg { opacity: 1; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-hover~="arrow-in"] .arrow-slot svg { translate: -100% 0; transition: translate 150ms ease-out, opacity 150ms ease-out; }
+  [data-hover~="arrow-in"]:hover .arrow-slot svg { translate: none; transition-duration: 200ms; }
+}
+[data-hover~="arrow-in"]:focus-visible .arrow-slot svg { translate: none; opacity: 1; transition: none; }
+@media not all and (hover: hover) and (pointer: fine) {
+  @media (prefers-reduced-motion: no-preference) {
+    .motion-ready [data-hover~="arrow-in"]:not(.is-in) .arrow-slot svg { translate: -100% 0; opacity: 0; }
+    .motion-ready [data-hover~="arrow-in"].is-in .arrow-slot svg { transition: translate 200ms ease-out, opacity 200ms ease-out; }
+  }
+}
+
+/* Arrow nudge, on CTAs whose arrow is always visible. */
+[data-hover~="nudge"] .arrow .shaft { opacity: 0; }
+@media (hover: hover) and (pointer: fine) { [data-hover~="nudge"]:hover .arrow .shaft { opacity: 1; } }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-hover~="nudge"] .arrow .head { transition: transform 150ms var(--ease-out-strong); }
+  [data-hover~="nudge"] .arrow .shaft { transition: opacity 150ms var(--ease-out-strong); }
+  [data-hover~="nudge"]:hover .arrow .head { transform: translateX(3px); transition-duration: 300ms; }
+  [data-hover~="nudge"]:hover .arrow .shaft { transition-duration: 300ms; }
+}
+[data-hover~="nudge"]:focus-visible .arrow .shaft { opacity: 1; transition: none; }
+@media (prefers-reduced-motion: no-preference) { [data-hover~="nudge"]:focus-visible .arrow .head { transform: translateX(3px); transition: none; } }
+
+/* Card brighten. */
+@media (prefers-reduced-motion: no-preference) { [data-hover~="brighten"] { transition: filter 160ms var(--ease-ui); } }
+@media (hover: hover) and (pointer: fine) { [data-hover~="brighten"]:hover { filter: brightness(1.03); } }
+
+/* Sibling dim: hovering one child of a group dims the others. */
+@media (hover: hover) and (pointer: fine) {
+  [data-hover-group]:has(> :hover) > :not(:hover) { opacity: .6; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-hover-group] > * { transition: opacity 150ms var(--ease-ui) 100ms; }
+  [data-hover-group]:has(> :hover) > * { transition: opacity 200ms var(--ease-ui); }
+}
+
+/* Spotlight: a soft light follows the pointer across a dark card or band. */
+:where([data-hover~="spotlight"]) { position: relative; isolation: isolate; }
+[data-hover~="spotlight"]::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(var(--spot-size, 360px) circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in oklch, currentColor var(--spot-strength, 10%), transparent), transparent 70%);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-hover~="spotlight"]::before { transition: opacity 150ms var(--ease-ui); }
+  [data-hover~="spotlight"]:hover::before { opacity: 1; transition-duration: 200ms; }
+}
+
+/* Invert: the card fills with ink from its lower edge and its text turns light. */
+:where([data-hover~="invert"]) { position: relative; isolation: isolate; }
+[data-hover~="invert"]::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: var(--invert-bg, var(--ink, #111)); clip-path: inset(100% 0 0);
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-hover~="invert"]:hover { color: var(--invert-ink, var(--bg, #fff)); }
+  [data-hover~="invert"]:hover::before { clip-path: inset(0); }
+}
+[data-hover~="invert"]:focus-visible { color: var(--invert-ink, var(--bg, #fff)); }
+[data-hover~="invert"]:focus-visible::before { clip-path: inset(0); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-hover~="invert"] { transition: color 200ms var(--ease-out-quart); }
+  [data-hover~="invert"]::before { transition: clip-path 200ms var(--ease-out-quart); }
+  [data-hover~="invert"]:hover { transition-duration: 300ms; }
+  [data-hover~="invert"]:hover::before { transition-duration: 300ms; }
+}
+
+/* Hover preview: the list's row thumbnails stay visible; a larger copy follows the pointer. */
+.hover-preview {
+  position: fixed; inset: 0 auto auto 0; z-index: 50; inline-size: var(--preview-w, 280px); margin: 0; pointer-events: none;
+  opacity: 0; scale: .92; transform-origin: 0 0;
+}
+.hover-preview img { display: block; inline-size: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-media, 12px);
+  box-shadow: 0 24px 48px -24px rgb(0 0 0 / .45); }
+.hover-preview.is-on { opacity: 1; scale: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .hover-preview { transition: opacity 150ms var(--ease-out-quart), scale 150ms var(--ease-out-quart); }
+  .hover-preview.is-on { transition-duration: 300ms; }
+}
+
+/* Colour wake: portraits and logos rest in greyscale and wake to colour on hover. Touch always sees colour. */
+@media (hover: hover) and (pointer: fine) {
+  [data-hover~="wake"] img, img[data-hover~="wake"] { filter: grayscale(1); }
+  [data-hover~="wake"]:hover img, img[data-hover~="wake"]:hover { filter: none; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-hover~="wake"] img, img[data-hover~="wake"] { transition: filter 300ms var(--ease-calm); }
+  [data-hover~="wake"]:hover img, img[data-hover~="wake"]:hover { transition-duration: 500ms; }
+}
+
+/* Draw: stroked icon paths with pathLength="1" redraw when the card is hovered. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-hover~="draw"]:hover svg [pathLength] { animation: stroke-draw 600ms var(--ease-out-cubic) both; animation-delay: calc(var(--i, 0) * 80ms); }
+}
+@media not all and (hover: hover) and (pointer: fine) {
+  @media (prefers-reduced-motion: no-preference) {
+    .motion-ready [data-hover~="draw"]:not(.is-in) svg [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .motion-ready [data-hover~="draw"].is-in svg [pathLength] { animation: stroke-draw 600ms var(--ease-out-cubic) both; animation-delay: calc(var(--i, 0) * 80ms); }
+  }
+}
+@keyframes stroke-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+
+/* 9. Warm decoration pop. */
+.deco { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .deco { animation: deco-pop 750ms var(--spring-pop) both; animation-delay: calc(200ms + var(--i, 0) * 50ms); }
+}
+@keyframes deco-pop { from { opacity: 0; transform: translateY(40px) scale(.5); } }
+
+/* 10. Signature moments: one per site (RECIPES.md section 10). Each has a touch
+   version driven by scroll or time; reduced motion leaves the final state. */
+
+.hero-film { margin: 0; padding: clamp(16px, 2vw, 24px); border-radius: var(--radius-media); background: var(--raised); }
+.hero-film > img { display: block; inline-size: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+
+/* Sticky scroll story: the panel sticks while the steps scroll past and builds up
+   one layer per step. Scroll-driven where supported; motion.js falls back to an observer. */
+.story { display: grid; gap: clamp(24px, 4vw, 64px); align-items: start; timeline-scope: --story-1, --story-2, --story-3, --story-4; }
+.story__steps { display: grid; margin: 0; padding: 0; list-style: none; }
+.story__step { position: relative; padding-inline-start: 20px; }
+.story__step::before { content: ""; position: absolute; inset: 4px auto 4px 0; inline-size: 2px; background: var(--accent, currentColor); transform-origin: 50% 0; }
+.story__panel { display: grid; position: relative; }
+.story__layer { grid-area: 1 / 1; min-inline-size: 0; }
+.story__layer:not(:first-child) { place-self: end; max-inline-size: 75%; margin: 16px; }
+.story-card { padding: 16px; border-radius: var(--radius-card); background: var(--bg); box-shadow: var(--shadow); }
+@media (min-width: 768px) {
+  .story { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .story > :not(.story__steps, .story__panel) { grid-column: 1 / -1; }
+  .story__steps { grid-column: 1; }
+  .story__panel { grid-column: 2; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story__panel { position: sticky; top: calc(var(--header-h, 72px) + 16px); z-index: 1; }
+  .story__step { min-block-size: 55svh; }
+  .story__step:last-child { min-block-size: 0; padding-block-end: 20svh; }
+  @media (max-width: 767px) { .story__steps { order: 1; } .story__panel { max-block-size: 42svh; overflow: clip; background: var(--bg, #fff); } }
+  @supports (animation-timeline: view()) {
+    .story__step::before { animation: story-mark linear both; animation-range: cover 20% cover 50%; }
+    .story__layer:not(:first-child) { animation: story-build linear both; animation-range: cover 20% cover 45%; }
+    .story__step:nth-child(1) { view-timeline-name: --story-1; } .story__step:nth-child(2) { view-timeline-name: --story-2; }
+    .story__step:nth-child(3) { view-timeline-name: --story-3; } .story__step:nth-child(4) { view-timeline-name: --story-4; }
+    .story__step:nth-child(1)::before, .story__layer:nth-child(1) { animation-timeline: --story-1; }
+    .story__step:nth-child(2)::before, .story__layer:nth-child(2) { animation-timeline: --story-2; }
+    .story__step:nth-child(3)::before, .story__layer:nth-child(3) { animation-timeline: --story-3; }
+    .story__step:nth-child(4)::before, .story__layer:nth-child(4) { animation-timeline: --story-4; }
+  }
+  @supports not (animation-timeline: view()) {
+    .story__step::before, .story__layer { transition: scale 600ms var(--ease-out-quart), opacity 600ms var(--ease-out-quart), translate 600ms var(--ease-out-quart); }
+    .motion-ready .story__step:not(.is-on)::before { scale: 1 0; }
+    .motion-ready .story__layer:not(:first-child, .is-on) { opacity: 0; translate: 0 24px; scale: .96; }
+  }
+}
+@keyframes story-mark { from { scale: 1 0; } }
+@keyframes story-build { from { opacity: 0; translate: 0 24px; scale: .96; } }
+
+/* Ambient loop: drifting brand-hue light behind the hero, or one shimmer word. One per site. */
+:where(:has(> [data-ambient])) { position: relative; isolation: isolate; }
+[data-ambient] { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }
+[data-ambient] > * { position: absolute; inline-size: 60%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklch, var(--ambient, var(--accent, #6b7cff)) 34%, transparent), transparent); }
+[data-ambient] > :nth-child(1) { inset: -25% auto auto -10%; }
+[data-ambient] > :nth-child(2) { inset: auto -15% -35% auto; inline-size: 70%; }
+[data-ambient] > :nth-child(3) { inset: 15% auto auto 35%; inline-size: 40%; }
+@media (prefers-reduced-motion: no-preference) {
+  .motion [data-ambient] > * { animation: ambient-drift 22s var(--ease-calm) infinite alternate; }
+  .motion [data-ambient] > :nth-child(2) { animation-duration: 28s; animation-direction: alternate-reverse; }
+  .motion [data-ambient] > :nth-child(3) { animation-duration: 34s; }
+  .motion [data-shimmer] { mask: linear-gradient(100deg, #000 40%, rgb(0 0 0 / .45) 50%, #000 60%) 100% 0 / 300% 100%; animation: shimmer 6s var(--ease-in-out) 1.2s infinite; }
+  .motion [data-ambient].is-paused > *, .motion [data-shimmer].is-paused { animation-play-state: paused; }
+}
+@keyframes ambient-drift { from { translate: -6% -4%; } to { translate: 8% 6%; scale: 1.15; } }
+@keyframes shimmer { 0% { mask-position: 100% 0; } 30%, 100% { mask-position: 0 0; } }
+
+/* Handoff (RECIPES.md section 10): motion.js sets --handoff, 0 to 1, as the signature's section leaves. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-handoff-to="ambient"] { position: relative; }
+  [data-handoff="ambient"] [data-ambient] { overflow: clip visible; clip-path: inset(0 0 -60svh); opacity: calc(1 - var(--handoff, 0)); }
+  .motion [data-handoff-done] [data-ambient] > * { animation-play-state: paused; }
+  [data-handoff="story"] .story__panel { transform-origin: 50% 0; translate: 0 calc(var(--handoff, 0) * -4svh); scale: calc(1 - var(--handoff, 0) * .06); }
+  /* On a phone the panel covers the steps, so it fades only beside them. */
+  @media (min-width: 768px) { [data-handoff="story"] .story__panel { opacity: calc(1 - var(--handoff, 0) * .6); } }
+}
+
+/* 11. Reference presets (RECIPES.md section 11). Start states apply only to elements that
+   motion.js has taken over (.is-split, .is-lit, an inline --enter), so content stays visible
+   when the script never runs; reduced motion leaves every preset off. */
+.split-mask { display: inline-block; overflow: visible clip; padding-block-end: .1em; margin-block-end: -.1em; }
+.split-mask > span { display: inline-block; }
+[data-count] { display: inline-block; font-variant-numeric: tabular-nums; }
+:where([data-spotlight]) { position: relative; isolation: isolate; }
+[data-spotlight]::before, [data-spotlight]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; }
+[data-spotlight]::before { z-index: -1; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -20%), color-mix(in oklch, var(--accent, #6b7cff) 16%, transparent), transparent 60%); }
+[data-spotlight]::after { padding: 1px; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, -20%), color-mix(in oklch, var(--accent, #6b7cff) 70%, transparent), transparent 70%);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
+@media (prefers-reduced-motion: no-preference) {
+  .motion [data-split].is-split .split-mask > span { transition: translate 1150ms var(--ease-out-quart) calc(var(--line, 0) * 90ms); }
+  .motion [data-split].is-split:not(.is-in) .split-mask > span { translate: 0 115%; }
+  .motion [data-words].is-lit .word { opacity: clamp(.13, calc(var(--p, 0) * var(--n, 1) - var(--i, 0)), 1); }
+  .motion :is([data-scrub-in], [data-cards] > *):not(.is-in) { opacity: calc(1 - var(--enter, 0)); translate: 0 calc(var(--enter, 0) * 70px); scale: calc(1 - var(--enter, 0) * .05); }
+  .motion .is-fan > :not(.is-in) { translate: calc(var(--fan, 0) * var(--fan-i, 0) * -88%) calc(var(--fan, 0) * (var(--fan-a, 0) * 26px + 40px)); rotate: calc(var(--fan, 0) * var(--fan-i, 0) * -5deg); }
+  .motion :is([data-scrub-in], [data-cards] > *, [data-split] .split-mask > span, [data-words] .word):is(:focus-within, :focus-within *) { opacity: 1; translate: none; scale: none; rotate: none; transition: none; }
+  .motion .is-fan:focus-within > * { translate: none; rotate: none; }
+  .motion .is-steps > :not(:last-child)::after { scale: 1 clamp(0, calc(var(--t, -1) - var(--i, 0)), 1); }
+  .motion .is-steps > ::before { transition: scale 650ms var(--spring-pop), opacity 250ms var(--ease-out-cubic); }
+  .motion .is-steps > :not(.is-lit)::before { scale: .4; opacity: 0; }
+  @media (min-width: 768px) { .motion .is-steps[data-steps="row"] > :not(:last-child)::after { scale: clamp(0, calc(var(--t, -1) - var(--i, 0)), 1) 1; } }
+  /* Hero exit: motion.js sets --exit, 0 to 1, as the hero scrolls out. */
+  .motion [data-hero-exit]:has(h1 [style*="--exit-x"]) { overflow-x: clip; }
+  .motion [data-hero-exit] .c-head { translate: 0 calc(var(--exit, 0) * -80px); opacity: calc(1 - var(--exit, 0) * .85); }
+  .motion [data-hero-exit] h1 [style*="--exit-x"] { transform: translateX(calc(var(--exit, 0) * var(--exit-x) * min(1px, .07vw))); }
+  .motion .wordmark > span { translate: 0 calc((1 - var(--rise, 1)) * 75%); }
+}
+/* Process steps: a marker per step and a line from each marker to the next; data-steps="row"
+   lays them side by side from 768px. */
+[data-steps] { --steps-gap: clamp(1.5rem, 1rem + 2vw, 2.5rem); display: grid; gap: var(--steps-gap); margin: 0; padding: 0; list-style: none; }
+[data-steps] > * { position: relative; min-inline-size: 0; padding-inline-start: 2.25rem; }
+[data-steps] > ::before { content: ""; position: absolute; inset: .3em auto auto 0; box-sizing: border-box; inline-size: 14px; block-size: 14px; border: 2px solid var(--accent, currentColor); border-radius: 50%; background: var(--bg, #fff); }
+[data-steps] > :not(:last-child)::after { content: ""; position: absolute; inset: calc(.3em + 14px) auto calc(-1 * var(--steps-gap) - .3em) 6px; inline-size: 2px; background: var(--accent, currentColor); transform-origin: 50% 0; }
+@media (min-width: 768px) {
+  [data-steps="row"] { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  [data-steps="row"] > * { padding: 2.25rem 0 0; }
+  [data-steps="row"] > ::before { inset-block-start: 0; }
+  [data-steps="row"] > :not(:last-child)::after { inset: 6px calc(-1 * var(--steps-gap)) auto 14px; inline-size: auto; block-size: 2px; transform-origin: 0 50%; }
+}
+/* Closing wordmark: motion.js adds it and sizes it to fit. */
+.wordmark { flex: 1 0 100%; grid-column: 1 / -1; min-inline-size: 0; overflow: clip; margin-block-start: clamp(1rem, 3vw, 2.5rem); color: var(--accent, currentColor);
+  font-family: var(--font-heading, inherit); font-weight: var(--weight-heading, 600); font-stretch: var(--heading-stretch, 100%); font-variation-settings: var(--heading-axes, normal);
+  line-height: .92; letter-spacing: -.03em; text-align: center; white-space: pre; }
+.wordmark > span { display: inline-block; padding-block-end: .06em; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-spotlight]::before, [data-spotlight]::after { transition: opacity 400ms var(--ease-ui); }
+  [data-spotlight]:hover::before, [data-spotlight]:hover::after { opacity: 1; }
+  [data-tilt] { transition: transform 450ms var(--ease-out); }
+  [data-tilt]:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+}

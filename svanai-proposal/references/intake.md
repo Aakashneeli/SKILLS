@@ -84,3 +84,4 @@ Research findings remain `derived` until the user confirms them. Never invent me
 ## Optional source documents
 
 Accept any combination of client emails, RFP/RFQ files, meeting transcripts, discovery notes, POC reports, PRDs, backlogs, architecture/API documentation, workflow samples, pricing sheets, prior proposals, and contract terms. A document is evidence, not permission to copy unsupported claims or confidential details into the final proposal.
+

@@ -38,3 +38,4 @@ Render every page to PNG and inspect at readable scale. Pass only when:
 - dense pages remain legible and sparse pages do not look accidental;
 - cover, headers, footers, section badges, and page numbers are consistent;
 - the PDF contains exactly the latest approved content.
+

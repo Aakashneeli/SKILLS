@@ -13,12 +13,12 @@ license: Proprietary. LICENSE.txt has complete terms
 - Use a consistent, professional font (e.g., Arial, Times New Roman) for all deliverables unless otherwise instructed by the user
 
 ### Zero Formula Errors
-- Every Excel model MUST be delivered with ZERO formula errors (#REF!, #DIV/0!, #VALUE!, #N/A, #NAME?)
+- Deliver every Excel model with zero formula errors (#REF!, #DIV/0!, #VALUE!, #N/A, #NAME?)
 
 ### Preserve Existing Templates (when updating templates)
-- Study and EXACTLY match existing format, style, and conventions when modifying files
+- Study and match the existing format, style, and conventions exactly when modifying files
 - Never impose standardized formatting on files with established patterns
-- Existing template conventions ALWAYS override these guidelines
+- Existing template conventions override these guidelines
 
 ## Financial models
 
@@ -36,7 +36,7 @@ Unless otherwise stated by the user or existing template
 
 #### Required Format Rules
 - **Years**: Format as text strings (e.g., "2024" not "2,024")
-- **Currency**: Use $#,##0 format; ALWAYS specify units in headers ("Revenue ($mm)")
+- **Currency**: Use $#,##0 format; specify units in headers ("Revenue ($mm)")
 - **Zeros**: Use number formatting to make all zeros "-", including percentages (e.g., "$#,##0;($#,##0);-")
 - **Percentages**: Default to 0.0% format (one decimal)
 - **Multiples**: Format as 0.0x for valuation multiples (EV/EBITDA, P/E)
@@ -72,7 +72,7 @@ A user may ask you to create, edit, or analyze the contents of an .xlsx file. Yo
 
 ## Important Requirements
 
-**LibreOffice Required for Formula Recalculation**: You can assume LibreOffice is installed for recalculating formula values using the `scripts/recalc.py` script. The script automatically configures LibreOffice on first run, including in sandboxed environments where Unix sockets are restricted (handled by `scripts/office/soffice.py`)
+**Formula recalculation**: this copy of the skill ships without a recalculation script. openpyxl saves formulas without values, so recalculate in LibreOffice when it's installed (see Recalculating formulas), and tell the user when values couldn't be recalculated.
 
 ## Reading and analyzing data
 
@@ -97,7 +97,7 @@ df.to_excel('output.xlsx', index=False)
 
 ## Excel File Workflows
 
-## CRITICAL: Use Formulas, Not Hardcoded Values
+## Use Formulas, Not Hardcoded Values
 
 **Always use Excel formulas instead of calculating values in Python and hardcoding them.** This ensures the spreadsheet remains dynamic and updateable.
 
@@ -135,13 +135,9 @@ This applies to ALL calculations - totals, percentages, ratios, differences, etc
 2. **Create/Load**: Create new workbook or load existing file
 3. **Modify**: Add/edit data, formulas, and formatting
 4. **Save**: Write to file
-5. **Recalculate formulas (MANDATORY IF USING FORMULAS)**: Use the scripts/recalc.py script
-   ```bash
-   python scripts/recalc.py output.xlsx
-   ```
+5. **Recalculate formulas** where LibreOffice is available (see Recalculating formulas)
 6. **Verify and fix any errors**: 
-   - The script returns JSON with error details
-   - If `status` is `errors_found`, check `error_summary` for specific error types and locations
+   - Load a copy with `data_only=True` and scan every formula cell for error values
    - Fix the identified errors and recalculate again
    - Common errors to fix:
      - `#REF!`: Invalid cell references
@@ -207,23 +203,7 @@ wb.save('modified.xlsx')
 
 ## Recalculating formulas
 
-Excel files created or modified by openpyxl contain formulas as strings but not calculated values. Use the provided `scripts/recalc.py` script to recalculate formulas:
-
-```bash
-python scripts/recalc.py <excel_file> [timeout_seconds]
-```
-
-Example:
-```bash
-python scripts/recalc.py output.xlsx 30
-```
-
-The script:
-- Automatically sets up LibreOffice macro on first run
-- Recalculates all formulas in all sheets
-- Scans ALL cells for Excel errors (#REF!, #DIV/0!, etc.)
-- Returns JSON with detailed error locations and counts
-- Works on both Linux and macOS
+Excel files created or modified by openpyxl contain formulas as strings but not calculated values. This copy of the skill has no recalculation script. When LibreOffice is installed, open the file in it with formula recalculation on load set to Always, save it, then load a copy with `data_only=True` and check every formula cell for error values (#REF!, #DIV/0!, #VALUE!, #N/A, #NAME?). If LibreOffice isn't available, say the values are uncalculated.
 
 ## Formula Verification Checklist
 
@@ -247,22 +227,6 @@ Quick checks to ensure formulas work correctly:
 - [ ] **Verify dependencies**: Check all cells referenced in formulas exist
 - [ ] **Test edge cases**: Include zero, negative, and very large values
 
-### Interpreting scripts/recalc.py Output
-The script returns JSON with error details:
-```json
-{
-  "status": "success",           // or "errors_found"
-  "total_errors": 0,              // Total error count
-  "total_formulas": 42,           // Number of formulas in file
-  "error_summary": {              // Only present if errors found
-    "#REF!": {
-      "count": 2,
-      "locations": ["Sheet1!B5", "Sheet1!C10"]
-    }
-  }
-}
-```
-
 ## Best Practices
 
 ### Library Selection
@@ -274,7 +238,7 @@ The script returns JSON with error details:
 - Use `data_only=True` to read calculated values: `load_workbook('file.xlsx', data_only=True)`
 - **Warning**: If opened with `data_only=True` and saved, formulas are replaced with values and permanently lost
 - For large files: Use `read_only=True` for reading or `write_only=True` for writing
-- Formulas are preserved but not evaluated - use scripts/recalc.py to update values
+- Formulas are preserved but not evaluated - recalculate them as described under Recalculating formulas
 
 ### Working with pandas
 - Specify data types to avoid inference issues: `pd.read_excel('file.xlsx', dtype={'id': str})`
@@ -282,7 +246,7 @@ The script returns JSON with error details:
 - Handle dates properly: `pd.read_excel('file.xlsx', parse_dates=['date_column'])`
 
 ## Code Style Guidelines
-**IMPORTANT**: When generating Python code for Excel operations:
+When generating Python code for Excel operations:
 - Write minimal, concise Python code without unnecessary comments
 - Avoid verbose variable names and redundant operations
 - Avoid unnecessary print statements

@@ -1,0 +1,7 @@
+# Omarchy system skills (symlinks to /usr/share/omarchy)
+/diagnose-crash
+/omarchy
+/omarchy-app
+
+# Local runtime state
+.hallmark/
