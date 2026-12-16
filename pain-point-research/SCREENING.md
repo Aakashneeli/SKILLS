@@ -1,0 +1,32 @@
+# Screening an industry or region
+
+Goal: a shortlist of companies whose pain is visible, operational and big enough to pay for a fix. Shortlist three unless the user gave a number.
+
+## 1. Longlist
+
+Use the user's size, region and listing limits. With no size given, aim for Rs 100 to 5,000 crore revenue: large enough to pay, small enough to lack an in-house automation team.
+
+- **Listed, India**: `evidence.py peers` lists industries; `evidence.py peers <path>` lists the companies in one with their figures.
+- **Unlisted, India**: search for rating notes: the industry, the city or state, "private limited", "rating rationale", and a pain phrase such as "elongated operating cycle", "stretched liquidity", "high receivables" or "rating downgraded". Vary the phrase and the agency.
+- **Elsewhere**: industry association members, exchange listings, trade press.
+
+**Done:** at least ten companies, each with size, location and source.
+
+## 2. Triage
+
+Give each company one read: the latest rating note if unlisted, the `listed` output plus the latest call or leadership letter if listed. Record one line each:
+
+| Company | Revenue | Strongest observation | Possible cause or open question | Public material |
+|---|---|---|---|---|
+
+Before dropping a company for lack of explicit testimony, consider whether the way it operates suggests a specific bottleneck. Check that lead against another source if available. Keep promising cases as labeled discovery prospects, ranked separately after evidenced opportunities. Never count a suspected loss as known.
+
+Drop a company when its pain is only market or strategic, when it is insolvent or in default (it cannot pay), or when there is too little to read.
+
+**Done:** every longlisted company has a line and a keep or drop reason.
+
+## 3. Shortlist
+
+Rank companies with established pains by how clear the operational pain is, then by its size against revenue, then by how much there is to read. Save the triage table, reasons and sources as `pain-briefs/<industry-slug>-shortlist.md`.
+
+Write up as many as the user asked for; by default, all of the shortlist. Where you can start subagents, give each shortlisted company to one, telling it to use this skill on that company; otherwise take them in rank order.
