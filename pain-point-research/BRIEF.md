@@ -27,13 +27,27 @@ Use the relevant parts of this outline. Replace every placeholder, including sam
 
 **Next step.** <Who to approach, what to ask or propose, and how the answer changes the decision.>
 
-**Company.** <Legal entity, listing status and business> [S1 p.1]. <Revenue and net profit or loss, with currency, units and reporting period> [S1 p.8].
+## Company overview
 
-## Opportunities at a glance
+<Legal entity, listing status and business> [S1 p.1]. <Revenue and net profit or loss, with currency, units and reporting period> [S1 p.8].
 
-| Priority | Documented problem | Financial impact | Proposed pilot |
-|---|---|---|---|
-| 1 | <Specific outcome> [S2 p.4] | <Loss or amount tied up, period and citation, or unknown> | <Short action> |
+## Recommended Automations & AI Agents
+
+### <Solution name> — <Automation, Business process automation (BPA) or AI agent>
+
+**Pitch.** <One sentence you could say to the prospect. Connect a specific problem to the change you propose and the result you would test.>
+
+**Problem addressed.** <Briefly name the documented pain and reference the numbered finding or findings below.>
+
+**How it works.** <What starts the workflow, what it reads, what it does and which role approves sensitive actions.>
+
+**Systems and data.** <Cite confirmed systems. Label proposed integrations and access still to verify.>
+
+**Who to approach.** <Suggested decision-maker and why this falls within their remit.>
+
+**Pilot and expected impact.** <Bound the trial to one team, channel or process. Describe the improvement to test without promising savings.>
+
+**Success metric.** <One measure, its cited baseline or how to establish it, and what result would justify expanding.>
 
 ## Operational findings
 
@@ -49,7 +63,7 @@ Use the relevant parts of this outline. Replace every placeholder, including sam
 
 **Existing fix.** <What is already addressed, the gap left and the source or search tried.>
 
-**Proposed pilot.** <Type, trigger, records, action, human approval and success metric with cited baseline or baseline unknown.>
+**Financial impact.** <Cited loss or cash tied up, currency and period. If unknown, say so.>
 
 **Ask.** <One question that could change the recommendation.>
 
@@ -69,10 +83,6 @@ Use the relevant parts of this outline. Replace every placeholder, including sam
 
 - **<Issue>.** <Cited observation and why it is lower priority, already addressed or outside the scope of automation.>
 
-## Evidence gaps
-
-- <What remains unknown, where you looked and which decision depends on it.>
-
 ## How the opportunities rank
 
 | Finding | Money | Testimony | Persistence | Fit | Total |
@@ -80,6 +90,10 @@ Use the relevant parts of this outline. Replace every placeholder, including sam
 | <Short name> | <n> | <n> | <n> | <n> | <n>/12 |
 
 <Explain the deciding difference or tie-break in one sentence.>
+
+## Evidence gaps
+
+- <What remains unknown, where you looked and which decision depends on it.>
 
 ## Sources
 
@@ -90,7 +104,9 @@ Use the relevant parts of this outline. Replace every placeholder, including sam
 
 ## Editorial checks
 
-- Use the comparison table only for multiple pitches. Expand up to three findings in priority order. Give additional qualified opportunities one line each with the proposed build under Other findings. Include all scored findings in the ranking. For one, put the four component scores and total on a single line under the finding instead.
+- Include the recommendations section even for a single supported pitch. If none qualifies, omit it and lead with the deciding question or reason to hold off. Never turn a hypothesis into a pitch to fill the section.
+- Present up to three leading solutions in priority order. Put the strongest first. Combine findings served by the same build into one recommendation and reference each finding by number. Keep supporting detail in the findings. Give any additional qualified opportunities one line each with their proposed build under Other findings.
+- Rank all scored findings individually. For a single finding, put its four component scores and total under it and skip the ranking table.
 - Explain the score as an internal priority out of 12, with up to three points each for financial impact, witness support, recurrence and workflow fit. Check the arithmetic and order against step 6. Keep hypotheses outside the ranking.
 - Distinguish losses, cash tied up and process size. If only process size is known, write *Loss unknown* and put the scale in the evidence paragraph. Show inputs and arithmetic for derived figures, labeled *our calculation*. Never translate exposure into promised savings.
 - Use short paragraphs and concrete verbs. Cut generic introductions, repeated conclusions and sales language. Explain unfamiliar abbreviations. Include a quote only when the wording matters. Use the pilot guidance in [AUTOMATIONS.md](AUTOMATIONS.md) in natural prose and justify added complexity when relevant.

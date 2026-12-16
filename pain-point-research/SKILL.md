@@ -101,10 +101,12 @@ Break ties by money, then by how easily one agent could be piloted.
 
 ## 7. Write and verify
 
-Follow [BRIEF.md](BRIEF.md) for the decision, layout and editorial checks. Choose whether to propose a pilot, investigate first or hold off. Run `evidence.py check` on the finished Markdown. Fix every FAIL. For every WARN, correct the number, correct the page, or mark it "our calculation" and show the sum.
+Follow [BRIEF.md](BRIEF.md) for the decision, layout and editorial checks. Choose whether to propose a pilot, investigate first or hold off. When a pitch qualifies, put **Recommended Automations & AI Agents** immediately after the company overview and before detailed findings. Name each solution and its type, including business process automation (BPA) where appropriate. Connect each pitch to its evidence and a measurable pilot. Keep unverified ideas under hypotheses.
+
+Run `evidence.py check` on the finished Markdown. Fix every FAIL. For every WARN, correct the number, correct the page, or mark it "our calculation" and show the sum.
 
 The check proves the words exist, not that they mean what you claim. Reread each quote in its surrounding page with `evidence.py page` and confirm the speaker, the period and the sense.
 
 **Done:** `check` reports 0 failures, every warning is settled, and every quote has been reread in context.
 
-Keep the chat reply short. Open with the same decision and reason as the brief, correcting a mistaken premise first. Give the next action and suggested contact if relevant. Summarize up to three supported pitches in priority order. Label the best unverified idea as a question to test. Mention the most consequential gap and end with a link to the saved brief. Omit anything that does not apply.
+Keep the chat reply short. Open with the same decision and reason as the brief, correcting a mistaken premise first. Give the next action and suggested contact if relevant. Name up to three recommended solutions in priority order, with the type and business problem each addresses. Label the best unverified idea as a question to test. Mention the most consequential gap and end with a link to the saved brief. Omit anything that does not apply.
