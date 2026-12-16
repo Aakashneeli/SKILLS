@@ -19,7 +19,9 @@ For initial triage, review the latest rating note if unlisted, or recent results
 | Company | Revenue | Strongest observation | Possible cause or open question | Public material |
 |---|---|---|---|---|
 
-Before dropping a company for lack of explicit testimony, consider whether the way it operates suggests a specific bottleneck. Check that lead against another source if available. Keep promising cases as labeled discovery prospects, ranked separately after evidenced opportunities. Never count a suspected loss as known.
+During triage, apply the brief business-critical check in step 5 of [SKILL.md](SKILL.md). Follow strong signals and prioritize substantiated critical problems among otherwise qualified prospects. Ordinary operational problems still qualify.
+
+Before dropping a company for lack of explicit testimony, consider whether the way it operates suggests a specific bottleneck. Check that lead against another source if available. Keep promising cases as labeled discovery prospects, ranked separately after evidenced opportunities. Apply the financial checks in step 3 of [SKILL.md](SKILL.md) before ranking. Keep credible operational problems even when the amount is uncertain.
 
 Drop a company when its pain is only market or strategic, when it is insolvent or in default (it cannot pay), or when there is too little to read.
 
@@ -27,6 +29,6 @@ Drop a company when its pain is only market or strategic, when it is insolvent o
 
 ## 3. Shortlist
 
-Rank companies with established pains by how clear the operational pain is, then by its size against revenue, then by how much there is to read. Save the triage table, reasons and sources as `pain-briefs/<industry-slug>-shortlist.md`.
+Rank companies with established pains by how clear the operational pain is, then by its size against revenue where figures are reliable and comparable, then by how much there is to read. Save the triage table, reasons and sources as `pain-briefs/<industry-slug>-shortlist.md`.
 
 Write up as many as the user asked for; by default, all of the shortlist. Where you can start subagents, give each shortlisted company to one, telling it to use this skill on that company; otherwise take them in rank order.

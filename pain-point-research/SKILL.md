@@ -55,7 +55,13 @@ Apply these tests to findings and the observations behind hypotheses. The propos
 - **Actual**: it happened or is happening, not a risk that might.
 - **Current**: from the last 24 months, or older and shown to persist.
 
-Then question the numbers, the witness nobody coached: debtor days, inventory days, margins, provisions, complaint counts and write-offs across at least three periods. Report an unexplained deterioration as an observation. Check seasonality, growth and changes in accounting before inferring a problem. Read the period and the unit (lakh, crore, million) off the page each time.
+### Check the figures that drive the recommendation
+
+Trace material amounts to the original disclosure, its notes and any later corrections. Match entity, consolidated or standalone scope, period, currency, units and definition. Attribute reported results to the source. Compare like periods when claiming a trend, ideally three or more. Check growth, seasonality and accounting changes.
+
+Use extra scrutiny when an amount is unusually large, adjusted, restated, disputed, subject to an audit qualification or inconsistent with cash flows or operating evidence. Check a genuinely independent source or reconcile against records such as receivables ageing, actual orders or regulatory decisions. Multiple articles repeating one filing count once.
+
+If material doubt remains, explain it briefly where it matters, cite conflicting accounts and leave the disputed amount out of scoring, outreach and savings claims. Never average incompatible figures, apply an arbitrary discount or infer manipulation from a discrepancy. Keep a separately evidenced workflow problem even if its cost is unknown. If the disputed figure is the only signal, ask a question instead of claiming a pain.
 
 **Done:** every source is read and each candidate is a finding, a hypothesis worth testing or dropped for a reason.
 
@@ -68,7 +74,7 @@ Consider these common causes. Allow multiple causes, other explanations or an un
 - **One-off**: a fire, a lawsuit, an accounting change
 - **Strategic**: too many stores, the wrong product, too much debt
 
-Only operational pains go forward to a pitch. For a mixed pain, carry forward just the operational part and say how much of the problem it leaves untouched. The rest stay in the brief as context, because pitching automation at a market loss costs credibility.
+Only operational pains go forward to a pitch. For a mixed pain, carry forward just the operational part and say how much of the problem it leaves untouched. Keep the rest in research notes unless they change the advice.
 
 For each operational pain, name the repeated job, who does it and the record it runs on. Where no source says how the job is done today, write that as a discovery question.
 
@@ -80,28 +86,42 @@ Search for the systems, vendors and AI projects the company has announced for ea
 
 **Done:** each operational finding or hypothesis is marked *no fix found*, *fix under way* or *fixed*, with a source or the search tried.
 
+### Check briefly for business-critical problems
+
+For every company, ask what could interrupt core operations, payment, compliance or customer delivery. Investigate further only on a strong company-specific signal, such as repeated payment blocks, a binding corrective order or reliance on a fragile workaround.
+
+Use **Business-critical** only when current evidence establishes an actual unresolved problem, the essential activity at stake and a credible path to material disruption. Trace what would fail, for whom and how soon if known. Check for remediation, fallback capacity and evidence against urgency. Seek independent corroboration or a decisive primary record. Cite the basis for the judgment. A workaround can keep operations running while the underlying threat persists.
+
+A large loss, a generic risk disclosure or a handful of complaints alone cannot establish criticality. If urgency is uncertain, keep the supported pain as an ordinary finding. If nothing qualifies, proceed with normal opportunity research and omit the label. Never imply the company must buy our solution.
+
 ## 6. Rank and match
 
 Rank only operational findings with a defensible job to address. If the job is speculative, report the finding as context and test the job under hypotheses. Prioritize hypotheses separately by potential importance and ease of testing. Give them no score, assumed loss or firm pitch.
 
-Match each remaining finding to a build, and name its type (automation, business process automation or AI agent), using [AUTOMATIONS.md](AUTOMATIONS.md). Score 0 to 3 on each, and rank by total:
+Match each remaining finding to a build, and name its type (automation, business process automation or AI agent), using [AUTOMATIONS.md](AUTOMATIONS.md). Keep scores internal. Lead with substantiated business-critical cases, then ordinary cases. Within each group score 0 to 3 on each dimension and rank by total:
 
 | | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|
-| **Money** | no figure | loss under 0.5% of revenue, or only the process size is known | loss of 0.5 to 2% | loss over 2%, or it threatens survival |
-| **Testimony** | numbers only | one witness | two witnesses, one bench | two or more benches |
+| **Money** | no figure | loss under 0.5% of revenue, or only the process size is known | loss of 0.5 to 2% | loss over 2% |
+| **Testimony** | numbers only | one witness | two witnesses, one bench | independent evidence across benches |
 | **Persistence** | one mention | two periods | three or more | three or more and worsening |
 | **Fit** | no repeated job | job supported indirectly | job named in a source, data unclear | job and its data both named |
 
-Money counts the sum a source shows **lost or stuck**, and for a mixed pain only the operational part. The size of the process around it (all food cost, all app sales) is useful context, but label it "process size" and score it 1. When sales are growing, stock and dues grow too: count only the part above the earlier pace, or the part clearly overdue. How much an automation would recover is unknown until a pilot measures it, so leave recovery as a question.
+Treat a materially uncertain amount or denominator as unknown for scoring. A separately supported process size can still score 1. Compare only compatible periods and scopes. Money counts the sum a source shows **lost or stuck**, and for a mixed pain only the operational part. The size of the process around it (all food cost, all app sales) is useful context, but label it "process size" and score it 1. When sales are growing, stock and dues grow too: count only the part above the earlier pace, or the part clearly overdue. How much an automation would recover is unknown until a pilot measures it, so leave recovery as a question.
 
 Break ties by money, then by how easily one agent could be piloted.
 
 **Done:** every remaining pain has four scores and one build with its type, or is moved to context.
 
+### Find people for each use case
+
+Identify who runs the workflow and who can approve a change. Look up current names and titles for the correct entity, business unit and geography. Start with leadership pages, recent appointments and filings, then check public professional profiles and newer departures or reassignments. Open the evidence and link each name to a public source supporting the role. A dated appointment alone may be stale.
+
+Recommend whom to approach first and explain why. Add a budget owner, systems lead or compliance approver when they have a distinct part to play. Separate verified titles from inferred responsibility. If evidence is stale, conflicting or missing, label the suggested role and omit the name. Never guess contact details.
+
 ## 7. Write and verify
 
-Follow [BRIEF.md](BRIEF.md) for the decision, layout and editorial checks. Choose whether to propose a pilot, investigate first or hold off. When a pitch qualifies, put **Recommended Automations & AI Agents** immediately after the company overview and before detailed findings. Name each solution and its type, including business process automation (BPA) where appropriate. Connect each pitch to its evidence and a measurable pilot. Keep unverified ideas under hypotheses.
+Follow [BRIEF.md](BRIEF.md). Use the company name as the title. For each pain, put the linked evidence, proposed automation, BPA or AI agent, relevant contacts and first step together. Omit unsupported pitches. Keep hypotheses separate and optional.
 
 Verify quotations and financial figures against the originals. Confirm wording, speaker, meaning, entity, units, period and location. Show inputs and arithmetic for calculations. Correct or remove unsupported claims.
 
@@ -109,4 +129,4 @@ Optionally run `evidence.py check` for a brief backed by saved sources. It check
 
 **Done:** claims are traceable, quotes and figures verified in context, and inferences clearly labeled.
 
-Keep the chat reply short. Open with the same decision and reason as the brief, correcting a mistaken premise first. Give the next action and suggested contact if relevant. Name up to three recommended solutions in priority order, with the type and business problem each addresses. Label the best unverified idea as a question to test. Mention the most consequential gap and end with a link to the saved brief. Omit anything that does not apply.
+Keep the chat reply short. Lead with the strongest pain, the proposed solution and who to approach. Flag uncertainty only where it changes the advice. If there is no supported pitch, say so. Link to the saved brief.
