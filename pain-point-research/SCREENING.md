@@ -31,4 +31,4 @@ Drop a company when its pain is only market or strategic, when it is insolvent o
 
 Rank companies with established pains by how clear the operational pain is, then by its size against revenue where figures are reliable and comparable, then by how much there is to read. Save the triage table, reasons and sources as `<screening-run-dir>/shortlist.md` in the dedicated dated screening directory defined in [SKILL.md](SKILL.md). Use `~/worksmith-tech/pain-briefs/` unless the user specifies another destination. Assign each company a separate dated company directory and pass its absolute path to the assigned researcher. Link completed briefs from the shortlist.
 
-Write up as many as the user asked for; by default, all of the shortlist. Where you can start subagents, give each shortlisted company to one, telling it to use this skill on that company; otherwise take them in rank order.
+Write up as many as the user asked for; by default, all of the shortlist. Follow [DELIVERY.md](DELIVERY.md) for the parallel queue, verification and required PDF. Keep the shortlist as working notes.

@@ -1,6 +1,6 @@
 # Company brief
 
-Save as `<company-run-dir>/<Company> - pain brief.md`. Use the dedicated dated company directory assigned in [SKILL.md](SKILL.md). The output root defaults to `~/worksmith-tech/pain-briefs/` unless the user specifies another destination. Write for someone preparing a sales conversation. Use one short section per problem so the reader can see the evidence, proposed fix and people to approach together. Start with the strongest case. Aim for one screen per case or less.
+Write the editable draft as `<company-run-dir>/<Company> - pain brief.md`. Use the dedicated dated company directory assigned in [SKILL.md](SKILL.md). The output root defaults to `~/worksmith-tech/pain-briefs/` unless the user specifies another destination. Write for someone preparing a sales conversation. Use one short section per problem so the reader can see the evidence, proposed fix and people to approach together. Start with the strongest case. Aim for one A4 page per company, usually one or two concise cases. Use plain company names as titles and full HTTPS links. Keep important details if a continuation is needed. The coordinator or solo researcher exports the final PDF using [DELIVERY.md](DELIVERY.md).
 
 ## Markdown pattern
 
