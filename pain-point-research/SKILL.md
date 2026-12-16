@@ -27,7 +27,7 @@ Pin down the exact legal entity, whether it is listed, what it sells, and its la
 
 Test the user's premise against the latest quarter. If they said "loss-making" and the company has turned, that correction opens the brief.
 
-Work in `pain-briefs/<company-slug>/` under the working directory. If saving source copies, use `sources/`.
+Use `~/worksmith-tech/pain-briefs/` as the output root unless the user explicitly chooses another destination. Resolve it against the user’s home directory before writing, regardless of the active project. Create it as needed. If unavailable, report the issue instead of falling back to the current repository. Keep each company’s brief, notes and other artifacts under `<output-root>/<company-slug>/`. Put source copies in its `sources/` subdirectory and pass that absolute path to tools using `--dir`. Save industry shortlists directly under the output root.
 
 **Done:** entity, listing status, revenue and period are written down with a source, or recorded as unknown.
 
