@@ -6,7 +6,7 @@ Goal: a shortlist of companies whose pain is visible, operational and big enough
 
 Use the user's size, region and listing limits. With no size given, aim for Rs 100 to 5,000 crore revenue: large enough to pay, small enough to lack an in-house automation team.
 
-- **Listed, India**: `evidence.py peers` lists industries; `evidence.py peers <path>` lists the companies in one with their figures.
+- **Listed, India**: use exchange sector lists, industry directories or a peer screener. The optional `evidence.py peers` command can help identify companies.
 - **Unlisted, India**: search for rating notes: the industry, the city or state, "private limited", "rating rationale", and a pain phrase such as "elongated operating cycle", "stretched liquidity", "high receivables" or "rating downgraded". Vary the phrase and the agency.
 - **Elsewhere**: industry association members, exchange listings, trade press.
 
@@ -14,7 +14,7 @@ Use the user's size, region and listing limits. With no size given, aim for Rs 1
 
 ## 2. Triage
 
-Give each company one read: the latest rating note if unlisted, the `listed` output plus the latest call or leadership letter if listed. Record one line each:
+For initial triage, review the latest rating note if unlisted, or recent results and a call or leadership letter if listed. Use comparable public material where these are unavailable. Record one line each.
 
 | Company | Revenue | Strongest observation | Possible cause or open question | Public material |
 |---|---|---|---|---|

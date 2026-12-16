@@ -1,10 +1,10 @@
 # Sources and routes
 
-Reachability was tested from a script in December 2026. Where a route fails, record the gap and move on.
+Use any available research tools. If one route fails, try another and record consequential gaps. All script examples are optional.
 
 ## Route table
 
-Copy this into your notes and fill in a source ID or a gap for every row that applies.
+Choose routes relevant to the company and follow promising leads beyond this table.
 
 | Bench | Source | Applies to |
 |---|---|---|
@@ -23,7 +23,7 @@ Copy this into your notes and fill in a source ID or a gap for every row that ap
 
 ## India, listed
 
-`evidence.py listed "<name>"` prints quarterly and yearly results, debtor and inventory days, and direct links to annual reports, call transcripts, decks and rating notes. It shows the first match: check the name, and search the full legal name if it is wrong. Cite figures from the filing itself; the printed tables only tell you where to look.
+Look for filings, results, calls and investor decks on company and exchange websites. Optionally use `evidence.py listed "<name>"` to locate them. Confirm the entity and cite figures from the original filing.
 
 Where the pain sits in an Indian annual report:
 
@@ -39,21 +39,21 @@ Check for an IPO filing first (search `"<legal name>" DRHP`): a draft prospectus
 
 Otherwise the best witness is usually a **rating note**. Agencies publish a reasoned note, with "key weaknesses" and figures, for private firms that borrow from banks.
 
-Search the web for `"<legal name>" rating rationale` plus CRISIL, ICRA, CARE, Acuite, Infomerics or Brickwork, then `fetch` the PDF or page. CARE PDFs (careratings.com/upload/CompanyFiles/PR/), CRISIL pages (crisil.com .../RatingDocs/) and ICRA notes (icra.in/Rationale/ShowRationaleReport) all fetch cleanly. "Issuer not cooperating" in a note means its figures are old. A company with no bank debt has no note: record that and lean on press, interviews and customers.
+Search for `"<legal name>" rating rationale` with CRISIL, ICRA, CARE, Acuite, Infomerics or Brickwork. Open the original note and check the age of the figures, especially if the issuer is uncooperative. If unavailable, try interviews, press and customer accounts.
 
 ## Scanned reports
 
-`fetch` reads scanned pages by OCR when `tesseract` is installed and marks the title. OCR misreads digits: confirm any figure or quote you use from one against the page image.
+Read the page image directly or use OCR. Verify extracted figures and quotes against the image.
 
 ## US and global
 
-SEC filings fetch from `www.sec.gov` (`links` on the EDGAR filing index, then `fetch` the document). Read the 10-K's management discussion and the 10-Q's changes; its risk factors section is mostly boilerplate, so keep only risks stated as having happened. For UK firms use Companies House strategic reports. Elsewhere, start at the company's investor page with `links --match "pdf|annual|quarter"`.
+For US companies, open the latest 10-K and 10-Q in SEC EDGAR. Compare management discussion and actual developments. For UK firms use Companies House strategic reports. Elsewhere, start with investor relations.
 
 ## Customers
 
-- **Apps**: `evidence.py reviews "<name>"` lists apps; check the developer is the company, then rerun with `--play` or `--ios`. It keeps 1 to 3 star reviews from the last 24 months, so it shows what complaints are about, never how common they are. It prints the dates covered for each star rating: for a big app the newest 600 may span only days, so raise `--count` before claiming a trend.
-- **Complaint sites**: `links "https://www.consumercomplaints.in/?search=<name>" --match "<name>.*-c\d+"`, then `fetch` up to ten recent complaints. Read matches before counting them: a keyword count overstates a theme.
-- Mouthshut, Trustpilot, Reddit and India Ratings refuse scripts. If the user asks for them, the `kimi-webbridge` skill can read them in the user's own browser.
+- **Apps**: inspect store reviews directly or use `evidence.py reviews`. Confirm the developer and date range. Low-star reviews reveal complaint themes but cannot establish prevalence.
+- **Complaint sites**: search by company name and read individual complaints before counting themes.
+- For sites that block automated collection, use available browser access or seek another source.
 
 Count complaint themes over the whole sample and quote the typical one, not the angriest. Give the sample size and dates. Leave out names, phone numbers and order numbers of private people.
 
