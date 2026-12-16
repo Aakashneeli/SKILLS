@@ -1,87 +1,35 @@
 ---
 name: code-review
-description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
+description: Review committed changes, branches, PRs or work in progress for correctness, regressions, requirements, test quality and maintainability. Report actionable findings by severity.
 ---
 
-Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
+# Code review
 
-- **Standards**: does the code conform to this repo's documented coding standards?
-- **Spec**: does the code faithfully implement the originating issue / spec?
+Review read-only. Return findings to the caller for implementation decisions.
 
-Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings.
+## Establish what changed
 
-The issue tracker should have been provided to you. If `docs/agents/issue-tracker.md` is missing, ask the user where the project tracks issues.
+- Honour the supplied scope and starting SHA. Otherwise infer the PR base, branch target or HEAD for local edits. Ask only if competing scopes would materially change the review. Resolve refs to commit SHAs before reviewing. Report invalid refs clearly.
+- For a recorded starting SHA use `git diff <start> HEAD`. For a branch or PR use `git diff <base>...HEAD` from the merge base. Inspect `git log <start-or-base>..HEAD --oneline` with the chosen base. Flag rewritten history if the recorded start is no longer an ancestor.
+- For working-tree reviews inspect `git status --short`, `git diff --cached`, `git diff` and relevant untracked files. Check the combined tracked result against HEAD or the selected baseline as well. Include committed changes when requested. Keep unrelated local edits outside committed reviews. If Git is unavailable, use supplied changes or before/after artifacts and state coverage limits.
+- Verify the selected change set is nonempty before delegating. If empty, report the scope checked and stop.
+- Prefer the supplied task, ticket and spec. Otherwise infer the tracker from repository instructions, docs/agents/issue-tracker.md when present, remotes and issue references in commits or PRs. Check relevant local specs and standards. If requirements are unavailable, disclose the gap and continue the other checks.
 
-## Process
+## Review responsibilities
 
-### 1. Pin the fixed point
+For substantial changes, launch three independent read-only reviewers in parallel when available and permitted, one per responsibility. Give each the same pinned scope, diff commands or artifacts, requirements, relevant standards, verification evidence and reporting rules. Wait for results. For small changes use one reviewer covering all three. If delegation is unavailable or incomplete, cover remaining responsibilities locally in separate passes.
 
-Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn't specify one, ask for it.
+1. **Correctness and regressions.** Trace affected callers, data flows and failure paths. Look for concrete defects involving edge cases, numerical precision, compatibility, resource lifetime, concurrency, nondeterminism, privacy, security or data integrity. Distinguish introduced problems from existing ones.
+2. **Specification and tests.** Map each criterion to behaviour and evidence. Identify omissions, incorrect outcomes and scope creep. Check whether assertions exercise the intended path, use independent expectations and catch plausible failures. Look for weakened tests, missing negative cases and misleading mocks. Cite the requirement where available.
+3. **Maintainability.** Apply documented project conventions and architecture. Cite actual rule violations. Treat smells such as duplication, unclear names, misplaced responsibilities and speculative abstractions as heuristics. Raise them only with a concrete maintenance consequence. Respect local conventions and skip routine issues already enforced by tooling.
 
-Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`.
+## Report
 
-Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside two parallel sub-agents.
+Verify findings against the surrounding code, merge duplicates while preserving categories and rank by severity across responsibilities.
 
-### 2. Identify the spec source
+- P0 — critical failure, severe security exposure or data loss.
+- P1 — incorrect behaviour or major regression.
+- P2 — meaningful limited defect or maintainability problem.
+- P3 — optional improvement with a specific benefit.
 
-Look for the originating spec, in this order:
-
-1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.), fetched via the workflow in `docs/agents/issue-tracker.md`.
-2. A path the user passed as an argument.
-3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
-4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".
-
-### 3. Identify the standards sources
-
-Anything in the repo that documents how code should be written, such as `CODING_STANDARDS.md` or `CONTRIBUTING.md`.
-
-On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below: a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
-
-- **The repo overrides.** A documented repo standard always wins; where it endorses something the baseline would flag, suppress the smell.
-- **Always a judgement call.** Each smell is a labelled heuristic ("possible Feature Envy"), never a hard violation. Like any standard here, skip anything tooling already enforces.
-
-Each smell reads *what it is* → *how to fix*; match it against the diff:
-
-- **Mysterious Name**: a function, variable, or type whose name doesn't reveal what it does or holds. → rename it; if no honest name comes, the design's murky.
-- **Duplicated Code**: the same logic shape appears in more than one hunk or file in the change. → extract the shared shape, call it from both.
-- **Feature Envy**: a method that reaches into another object's data more than its own. → move the method onto the data it envies.
-- **Data Clumps**: the same few fields or params keep travelling together (a type wanting to be born). → bundle them into one type, pass that.
-- **Primitive Obsession**: a primitive or string standing in for a domain concept that deserves its own type. → give the concept its own small type.
-- **Repeated Switches**: the same `switch`/`if`-cascade on the same type recurs across the change. → replace with polymorphism, or one map both sites share.
-- **Shotgun Surgery**: one logical change forces scattered edits across many files in the diff. → gather what changes together into one module.
-- **Divergent Change**: one file or module is edited for several unrelated reasons. → split so each module changes for one reason.
-- **Speculative Generality**: abstraction, parameters, or hooks added for needs the spec doesn't have. → delete it; inline back until a real need shows.
-- **Message Chains**: long `a.b().c().d()` navigation the caller shouldn't depend on. → hide the walk behind one method on the first object.
-- **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct.
-- **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
-
-### 4. Spawn both sub-agents in parallel
-
-**Standards sub-agent prompt** should include:
-
-- The full diff command and commit list.
-- The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
-- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. One line per finding with its quote; no preamble or summary."
-
-**Spec sub-agent prompt** should include:
-
-- The diff command and commit list.
-- The path or fetched contents of the spec.
-- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. One line per finding; no preamble or summary."
-
-If the spec is missing, skip the Spec sub-agent and note this in the final report.
-
-### 5. Aggregate
-
-Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
-
-End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
-
-## Why two axes
-
-A change can pass one axis and fail the other:
-
-- Code that follows every standard but implements the wrong thing → **Standards pass, Spec fail.**
-- Code that does exactly what the issue asked but breaks the project's conventions → **Spec pass, Standards fail.**
-
-Reporting them separately stops one axis from masking the other.
+For each finding give severity, category, file and line or closest location, triggering conditions, observed or inferred failure, impact and a reproduction or concrete demonstration. Suggest a focused correction when useful. Separate confirmed defects from open questions. State coverage, checks actually run and remaining gaps. If no actionable findings survive verification, say so explicitly.
