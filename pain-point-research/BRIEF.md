@@ -1,6 +1,6 @@
 # Company brief
 
-Save as `<output-root>/<company-slug>/<Company> - pain brief.md`. The output root defaults to `~/worksmith-tech/pain-briefs/` unless the user specifies another destination. Write for someone preparing a sales conversation. Use one short section per problem so the reader can see the evidence, proposed fix and people to approach together. Start with the strongest case. Aim for one screen per case or less.
+Save as `<company-run-dir>/<Company> - pain brief.md`. Use the dedicated dated company directory assigned in [SKILL.md](SKILL.md). The output root defaults to `~/worksmith-tech/pain-briefs/` unless the user specifies another destination. Write for someone preparing a sales conversation. Use one short section per problem so the reader can see the evidence, proposed fix and people to approach together. Start with the strongest case. Aim for one screen per case or less.
 
 ## Markdown pattern
 

@@ -27,7 +27,15 @@ Pin down the exact legal entity, whether it is listed, what it sells, and its la
 
 Test the user's premise against the latest quarter. If they said "loss-making" and the company has turned, that correction opens the brief.
 
-Use `~/worksmith-tech/pain-briefs/` as the output root unless the user explicitly chooses another destination. Resolve it against the user’s home directory before writing, regardless of the active project. Create it as needed. If unavailable, report the issue instead of falling back to the current repository. Keep each company’s brief, notes and other artifacts under `<output-root>/<company-slug>/`. Put source copies in its `sources/` subdirectory and pass that absolute path to tools using `--dir`. Save industry shortlists directly under the output root.
+Use `~/worksmith-tech/pain-briefs/` as the output root unless the user explicitly chooses another destination. Resolve it against the user’s home directory before writing, regardless of the active project. Create it as needed. If unavailable, report the issue instead of falling back to the current repository.
+
+### Keep each research run separate
+
+- Create a dedicated directory for each company run at `<output-root>/<company-slug>/<YYYY-MM-DD>/`. Use a distinct slug for each legal entity.
+- Create a separate directory for each industry or region screening at `<output-root>/screenings/<scope-slug>/<YYYY-MM-DD>/`. Link to the individual company briefs from the shortlist. Keep each company in its own directory outside the screening.
+- For a named batch, keep shared deliverables and the manifest in `<output-root>/batches/<batch-slug>/<YYYY-MM-DD>/`. For a screening, keep those shared files in its screening directory. Reserve the slugs `batches` and `screenings` for these purposes.
+- For a new run, create a fresh directory. On a date collision append `-02`, `-03` and so on. Report other creation errors. Reuse an existing run only when continuing or explicitly revising it. Leave earlier reports intact.
+- Keep each company’s Markdown and any individual PDF in its company run directory. Put supporting material in its own `sources/`, `notes/` or `assets/` subdirectory as needed. Pass the absolute run-specific sources path to tools using `--dir`. Never scatter files in the output root, an unrelated project or another company's folder. Keep the same separation when the user chooses a different output root.
 
 **Done:** entity, listing status, revenue and period are written down with a source, or recorded as unknown.
 
